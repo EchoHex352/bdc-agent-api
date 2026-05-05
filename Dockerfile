@@ -12,5 +12,8 @@ COPY . .
 # Expose port
 EXPOSE 8000
 
-# Run application
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Environment
+ENV LOG_LEVEL=INFO
+
+# Run application (shell form to support PORT env var)
+CMD uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000}
